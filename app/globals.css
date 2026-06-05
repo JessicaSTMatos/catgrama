@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Tokens da marca ────────────────────────────────────────── */
+:root {
+  --brand-green:      #B6D900;
+  --brand-green-soft: #DDEB8C;
+  --brand-beige:      #FFF8E8;
+  --brand-beige-soft: #F8F3E7;
+  --brand-black:      #1E1E1E;
+  --brand-gray:       #6B6B6B;
+}
+
+/* ─── Reset e base ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  /* Fundo gradiente acolhedor — cresce do quase-branco ao bege suave */
+  background: linear-gradient(180deg, #FFFDF7 0%, #F8F3E7 100%);
+  background-attachment: fixed;
+  color: var(--brand-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Overrides Ant Design — eliminar o cinza corporativo ────── */
+
+/* Fundo geral dos layouts Ant */
+.ant-layout,
+.ant-layout-content {
+  background: transparent !important;
+}
+
+/* Cards mais limpos */
+.ant-card {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04) !important;
+}
+.ant-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09) !important;
+  transform: translateY(-1px);
+  transition: all 0.25s ease;
+}
+
+/* Botão primário: texto escuro sobre verde (melhor leitura) */
+.ant-btn-primary {
+  color: #1E1E1E !important;
+  font-weight: 700 !important;
+}
+.ant-btn-primary:hover {
+  color: #1E1E1E !important;
+  box-shadow: 0 4px 16px rgba(182, 217, 0, 0.40) !important;
+}
+
+/* Inputs com fundo branco quente */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  background-color: #FFFFFF !important;
+}
+
+/* Remover fundo cinza em áreas de conteúdo */
+.ant-table-wrapper .ant-table {
+  background: #FFFFFF !important;
+}
+
+/* Sider do admin: fundo escuro elegante (já definido no tema) */
+.ant-layout-sider {
+  background: #1E1E1E !important;
+}
+
+/* Scrollbar do Ant Design */
+.ant-table-body::-webkit-scrollbar { height: 5px; }
+.ant-table-body::-webkit-scrollbar-thumb {
+  background: rgba(182, 217, 0, 0.4);
+  border-radius: 99px;
+}
+
+/* ─── Scrollbar discreta ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 217, 0, 0.38);
+  border-radius: 99px;
+}
+
+/* ─── Fundo: patinhas extremamente suaves (fixed, z-1) ────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 120 120'%3E%3Cg fill='%231E1E1E'%3E%3Cellipse cx='30' cy='15' rx='7' ry='9'/%3E%3Cellipse cx='50' cy='10' rx='6' ry='8'/%3E%3Cellipse cx='68' cy='14' rx='6' ry='8'/%3E%3Cellipse cx='84' cy='22' rx='5' ry='7'/%3E%3Cellipse cx='50' cy='40' rx='20' ry='24'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* ─── Card hover universal ───────────────────────────────────── */
+.cat-card {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.cat-card:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.10);
+  transform: translateY(-2px);
+}
+
+/* ─── Form inputs ────────────────────────────────────────────── */
+.form-input {
+  @apply w-full px-4 py-2.5 rounded-xl bg-white border border-beige-border
+    text-cat-dark transition-all duration-200
+    focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent;
+}
+.form-input::placeholder { color: #ADADAD; }
+
+/* ─── Texto gradiente verde ──────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #B6D900 0%, #6E8300 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Section padding padrão ─────────────────────────────────── */
+.section-padding { @apply py-16 md:py-24; }
+
+/* ─── Instagram card (lista de adoção) ───────────────────────── */
+.instagram-card {
+  background: #F8F3E7;
+  border-radius: 1.25rem;
+  border: 1px solid #EAE0CA;
+  overflow: hidden;
+}
+
+/* ─── Animações de pata flutuando (hero) ─────────────────────── */
+.paw-float         { animation: float 4s ease-in-out infinite; }
+.paw-float-delay-1 { animation-delay: 0.6s; }
+.paw-float-delay-2 { animation-delay: 1.2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0)   rotate(-6deg); }
+  50%      { transform: translateY(-9px) rotate(6deg); }
+}
+
+/* ─── Admin ──────────────────────────────────────────────────── */
+.admin-nav-active { @apply bg-primary-400 text-white font-semibold; }
+
+/* ─── Paw loading ────────────────────────────────────────────── */
+.paw-loading span { display: inline-block; animation: pawBounce 1.4s ease-in-out infinite; }
+.paw-loading span:nth-child(2) { animation-delay: 0.2s; }
+.paw-loading span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pawBounce {
+  0%, 100% { transform: translateY(0);     opacity: 1;   }
+  50%      { transform: translateY(-11px); opacity: 0.5; }
+}
